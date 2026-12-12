@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Phrases</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    #card { border: 2px solid #333; border-radius: 12px; padding: 40px 20px; font-size: 24px;
+            min-height: 120px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    button { font-size: 18px; padding: 10px 16px; margin: 16px 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>English 🇬🇧</h1>
+  <p id="stat"></p>
+  <div id="card"></div>
+  <button onclick="answer(true)">Знаю ✅</button>
+  <button onclick="answer(false)">Не знаю 🔁</button>
+
+  <script>
+    const phrases = [
+      { en: "How much is it?", ru: "Сколько это стоит?" },
+      { en: "I don't understand", ru: "Я не понимаю" },
+      { en: "Can you help me?", ru: "Можешь мне помочь?" },
+      { en: "Where is the toilet?", ru: "Где туалет?" },
+      { en: "I'm lost", ru: "Я заблудился" },
+      { en: "Nice to meet you", ru: "Приятно познакомиться" },
+      { en: "Speak slowly, please", ru: "Говорите медленнее, пожалуйста" },
+      { en: "I'm hungry", ru: "Я голодный" }
+    ];
+
+    let queue = [...phrases].sort(() => Math.random() - 0.5);
+    let known = 0, showAnswer = false;
+    const card = document.getElementById("card");
+    const stat = document.getElementById("stat");
+
+    function render() {
+      stat.textContent = "Выучено: " + known + " из " + phrases.length;
+      if (queue.length === 0) { card.textContent = "Всё выучил 🎉"; return; }
+      card.textContent = showAnswer ? queue[0].ru : queue[0].en;
+    }
+    card.onclick = () => { if (queue.length) { showAnswer = !showAnswer; render(); } };
+    function answer(isKnown) {
+      if (queue.length === 0) return;
+      if (isKnown) { queue.shift(); known++; }
+      else { queue.push(queue.shift()); }
+      showAnswer = false;
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
